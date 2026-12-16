@@ -1,0 +1,578 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Рецептница</title><style>:root{color-scheme:light;--ink:#221b16;--muted:#665347;--paper:#fffaf0;--yellow:#ffda76;--orange:#ffa05a;--pink:#ebacd7;--mono:Menlo,'DejaVu Sans Mono',Consolas,monospace}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 17px/1.53 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+a{color:inherit;text-underline-offset:.25em}
+button{color:inherit;font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #783e6d;outline-offset:4px}
+img,video{display:block;width:100%;height:auto}
+figure{margin:0}
+figcaption{font-size:.875rem;line-height:1.45;color:var(--muted);margin-top:12px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:680;line-height:1.04;letter-spacing:-.045em}
+p+p{margin-top:12px}
+.shell{width:min(1260px,100% - 88px);margin-inline:auto}
+.section{padding-block:70px;border-top:1px solid #d6c6b6}
+.section-header{display:grid;grid-template-columns:1fr .85fr;gap:36px;align-items:end;margin-bottom:32px}
+.section h2{font-size:var(--chapter-subtitle-size);max-width:16ch;margin-top:12px}
+.section-header p{max-width:46ch}
+.book-shots{display:grid;grid-template-columns:1.24fr 1fr;gap:22px}
+.screenshot{border-radius:6px;overflow:hidden;border:1px solid #251f1b;background:#282524}
+.screenshot img{object-fit:cover}
+.screenshot a{display:block}
+.screenshot a:focus-visible{outline-offset:-4px}
+.book-shots .screenshot img{aspect-ratio:1.48}
+.features{display:grid;grid-template-columns:repeat(3,1fr);margin-top:26px;gap:22px}
+.features div{padding-top:14px;border-top:1px solid #d6c6b6}
+.features b{display:block;margin-bottom:4px}
+.features p{color:var(--muted);font-size:.92rem}
+.cook{background:var(--orange);border-radius:8px;padding:clamp(22px,4vw,48px)}
+.cook-grid{display:grid;grid-template-columns:1fr .83fr;gap:clamp(24px,6vw,78px);align-items:start}
+.cook-images{display:grid;grid-template-columns:1fr 1fr;gap:11px;align-items:start}
+.cook-images .screenshot{border:3px solid #302521;border-radius:8px}
+.cook-images figcaption{color:#513223}
+.cook-content h2{margin-bottom:20px}
+.flow{list-style:none;padding:0;margin:25px 0 0;display:grid;gap:9px}
+.flow li{background:var(--paper);border-radius:4px;display:grid;gap:5px;padding:14px 16px}
+.flow strong{font-family:var(--mono);font-size:.95rem;letter-spacing:-.035em}
+.flow span{font-size:.9rem}
+.flow li:nth-child(2){background:#ffe3a2}
+.flow li:nth-child(3){background:#f3c9e6}
+.flow li:nth-child(4){background:#ffde87}
+.reel{display:grid;grid-template-columns:1fr 1.04fr;align-items:center;gap:clamp(25px,6vw,80px);padding:clamp(24px,5vw,62px);background:#292420;color:#fff7e7;border-radius:8px}
+.reel p{max-width:39ch;color:#f8e6d1;margin-top:16px}
+.reel-stage{display:grid;justify-items:center;gap:16px;justify-self:center;width:min(100%,420px)}
+.reel-stage video{aspect-ratio:1;border-radius:50%;border:4px solid #ffe4a5;object-fit:cover;background:#ef6c20}
+.result{display:grid;grid-template-columns:1fr .95fr;align-items:start;gap:35px}
+.result p{max-width:50ch}
+.result strong{background:var(--pink);padding-inline:.2em}
+@media(max-width:900px){.section-header,.cook-grid,.reel,.result{grid-template-columns:1fr 1fr}.book-shots{grid-template-columns:1fr}.features{gap:15px}.cook-images{grid-template-columns:1fr}}
+@media(max-width:650px){body{font-size:16px}.shell{width:calc(100% - 36px)}.section-header,.cook-grid,.reel,.result{grid-template-columns:1fr}.section{padding-block:44px}.section-header{gap:15px;margin-bottom:20px}.features{grid-template-columns:1fr}.cook-images{grid-template-columns:1fr 1fr}.cook-images figure:first-child{display:block}.reel-stage{width:min(100%,320px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+:root{--ink:#141414;--muted:#e4e0dc;--paper:#fdfdfd;--yellow:#ffda76;--orange:#ffa05a;--pink:#e6a3d8;--mint:#bfe6cf;--lilac:#cfc0ef;--desk:#292625;--chapter-title-size:clamp(1.65rem,4vw,3.7rem);--chapter-subtitle-size:clamp(1rem,1.65vw,1.42rem);--chapter-detail-size:clamp(.95rem,1.3vw,1.15rem)}
+body{background:var(--desk);color:var(--paper)}
+.section{border-color:#514943}
+h1,h2,h3{font-family:var(--mono);font-weight:400;letter-spacing:-.045em;text-transform:uppercase}
+.features div{border-top-color:#514943}
+.screenshot{border-color:#514943;border-radius:3px}
+.cook-images figcaption{color:var(--ink)}
+.reel{background:var(--pink);color:var(--ink);border-radius:3px}
+.reel p{color:var(--ink)}
+.reel-stage video{border-color:var(--paper)}
+.chat-case{background:var(--yellow);padding:clamp(24px,5vw,58px);display:grid;grid-template-columns:1fr .95fr;gap:clamp(24px,6vw,76px);align-items:center}
+.chat-case p{margin-top:16px;max-width:43ch}
+.chat-demo{display:grid;gap:13px;padding:clamp(14px,3vw,26px);background:var(--desk);border-radius:3px}
+.chat-demo p{margin:0;padding:12px 14px;background:var(--paper);border-radius:3px;justify-self:start}
+.chat-demo p:first-child{background:var(--pink);justify-self:end}
+.chat-demo small{color:var(--muted)}
+.result strong{color:var(--ink)}
+.kicker{font:650 .78rem/1.35 var(--mono);letter-spacing:.045em;text-transform:uppercase}
+.cook,.chat-case{border-radius:3px;color:var(--ink)}
+.story-copy{max-width:49ch}
+.story-quote{margin:0;padding:16px 20px;border-left:4px solid var(--orange);background:var(--paper);color:var(--ink)}
+@media(max-width:650px){.chat-case{grid-template-columns:1fr}.cook-images{grid-template-columns:1fr 1fr}}
+
+.chapter-tabs{display:flex;align-items:end;gap:8px;overflow-x:auto;padding-top:34px}
+.chapter-tabs a{display:block;flex:none;padding:10px clamp(11px,2.4vw,25px) 11px;background:var(--yellow);color:var(--ink);border-radius:11px 11px 0 0;text-decoration:none;font:500 var(--chapter-subtitle-size)/1.2 var(--mono)}
+.chapter-tabs a[href="idea.html"]{background:var(--pink)}
+.chapter-tabs a[href="book.html"]{background:var(--paper)}
+.chapter-tabs a[href="portions.html"]{background:#ffc999}
+.chapter-tabs a[href="cooking.html"]{background:var(--orange)}
+.chapter-tabs a:not([aria-current]):hover{box-shadow:inset 0 0 0 2px #14141455}.chapter-tabs a:focus-visible{outline-offset:-3px}
+.origin{background:var(--yellow);color:var(--ink);padding:clamp(24px,6vw,76px);border-radius:0 3px 3px 3px}
+.origin h1{font-size:clamp(2rem,10vw,8.25rem);margin-bottom:clamp(24px,4vw,54px)}
+.origin-story{display:grid;grid-template-columns:1fr .95fr;gap:clamp(20px,5vw,68px);align-items:end}
+.origin-story h2{max-width:16ch;margin-top:10px;font-size:clamp(1.55rem,4vw,3.8rem)}
+@media(max-width:650px){.origin-story{grid-template-columns:1fr}.chapter-tabs{gap:4px;padding-top:18px}.origin h1{font-size:clamp(1.9rem,10vw,4.2rem)}}
+
+.chapter-tabs a[aria-current="page"]{box-shadow:inset 0 3px 0 #211b17;font-weight:700}
+.chapter-page{padding-top:0;border-top:0}
+.chapter-page + .section{padding-top:44px}
+main.shell{padding-bottom:32px}
+
+.chapter-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:24px}
+.chapter-next{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:3px;background:var(--orange);color:var(--ink);font-weight:650;text-decoration:none}
+.chapter-next:hover{text-decoration:underline}
+
+.reel-video{display:block;width:100%;padding:0;border:0;border-radius:50%;background:transparent}
+
+
+.chapter-content{background:var(--chapter-paper,var(--yellow));color:var(--ink);border-radius:0 3px 3px 3px}
+.chapter-tabs a{--tab-paper:var(--yellow);background:var(--tab-paper)}
+.chapter-tabs a[href="index.html"]{--tab-paper:var(--orange)}
+.chapter-tabs a[href="idea.html"]{--tab-paper:var(--pink)}
+.chapter-tabs a[href="solution.html"]{--tab-paper:var(--mint)}
+.chapter-tabs a[href="book.html"]{--tab-paper:var(--paper)}
+.chapter-tabs a[href="portions.html"]{--tab-paper:#ffc999}
+.chapter-tabs a[href="cooking.html"]{--tab-paper:var(--lilac)}
+.shell:has(.chapter-tabs a[href="index.html"][aria-current]){--chapter-paper:var(--orange)}
+.shell:has(.chapter-tabs a[href="idea.html"][aria-current]){--chapter-paper:var(--pink)}
+.shell:has(.chapter-tabs a[href="solution.html"][aria-current]){--chapter-paper:var(--mint)}
+.shell:has(.chapter-tabs a[href="book.html"][aria-current]){--chapter-paper:var(--paper)}
+.shell:has(.chapter-tabs a[href="portions.html"][aria-current]){--chapter-paper:#ffc999}
+.shell:has(.chapter-tabs a[href="cooking.html"][aria-current]){--chapter-paper:var(--lilac)}
+.chapter-tabs a:nth-child(n){background:var(--tab-paper)}
+.chapter-content .section{border-top:0;padding:0}
+.chapter-content .chapter-page:is(#book,.result){padding:clamp(24px,5vw,62px)}
+.chapter-content .origin,.chapter-content .reel,.chapter-content .chat-case,.chapter-content .cook{background:transparent}
+.chapter-content .book-shots figcaption,.chapter-content .features p{color:inherit}
+.chapter-content .features div{border-top-color:#14141435}
+
+.reel-stage{width:100%;max-width:460px}
+.reel-video{width:74%;transition:width .22s ease}
+.reel-video[aria-pressed="true"]{width:100%}
+@media(max-width:650px){.reel-stage{max-width:350px}}
+@media(prefers-reduced-motion:reduce){.reel-video{transition:none}}
+
+body{text-align:left}
+.section-header,.origin-story,.result{align-items:stretch}
+:is(.section-header,.origin-story,.result)>div:first-child{display:flex;flex-direction:column;justify-content:space-between}
+
+.reel{grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);column-gap:clamp(24px,4vw,52px);row-gap:clamp(16px,2.4vw,30px)}
+.reel .reel-stage{justify-self:start;justify-items:start}
+.reel-video:not([aria-pressed="true"]){width:66%;max-width:275px}
+.idea-role{align-self:start}
+.reel .idea-role h2{max-width:none;margin:0;font-size:var(--chapter-subtitle-size)}
+.idea-role p{max-width:45ch;margin-top:8px}
+@media(max-width:650px){.reel{grid-template-columns:1fr}}
+
+.origin-story h1{max-width:16ch;margin:10px 0 0;font-size:var(--chapter-title-size)}
+
+.solution-book{width:100%;min-width:0}
+.solution-book a{display:block;overflow:hidden}
+/* Compensate for the PNG’s transparent side margins while keeping the original file. */
+.solution-book img{width:110.575%;max-width:none;transform:translateX(-7.089%)}
+
+.chat-case{align-items:start}
+.mechanics-steps{display:grid;gap:14px;list-style:none;padding:0;margin:24px 0 0}
+
+.mechanics-steps h3,.bot-side h3{font-size:var(--chapter-detail-size);letter-spacing:0}
+.mechanics-steps p,.chat-case .mechanics-steps p{margin:7px 0 0}
+.bot-side .chat-demo{margin-top:16px}
+.book-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:650px){.book-steps{grid-template-columns:1fr}}
+
+#chat + #book{border-top:1px solid #14141435}
+.bot-side p + h3,.bot-side .chat-demo + h3{margin-top:24px}
+.bot-side h3 + p{margin-top:8px}
+
+.mechanics-layout{padding:clamp(22px,5vw,62px)}
+.mechanics-layout h1{font-size:var(--chapter-title-size)}
+.mechanics-layout h2{font-size:var(--chapter-subtitle-size);line-height:1.12}
+.mechanics-intro{max-width:62ch;margin-bottom:clamp(24px,4vw,48px)}
+.mechanics-intro p{margin-top:12px}
+.mechanics-demo{display:grid;grid-template-columns:minmax(0,.84fr) auto minmax(0,1.16fr);gap:clamp(12px,2.6vw,32px);align-items:start}
+.mechanics-demo h2{margin-bottom:14px}
+.mechanics-demo figcaption{color:inherit}
+.mechanics-connector{align-self:center;font-size:clamp(1.4rem,3vw,2.4rem);line-height:1;text-align:left}
+.bot-capture{background:var(--desk);color:var(--paper);border-radius:3px;overflow:hidden}
+.bot-capture-title{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #514943}
+.bot-capture-title img{width:32px;border-radius:50%}
+.bot-capture .chat-demo{padding:clamp(10px,2vw,20px)}
+.chat-upload{justify-self:end;width:min(90%,310px);border:4px solid var(--pink);border-radius:3px;overflow:hidden}
+.bot-reply{color:var(--ink);font-size:.92em}
+.recipe-route{list-style:none;padding:0;margin:32px 0 42px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.recipe-route li{position:relative;background:var(--yellow);padding:14px;border-radius:3px}
+.recipe-route li:nth-child(2){background:#ffc999}
+.recipe-route li:nth-child(3){background:var(--pink)}
+.recipe-route li:not(:last-child)::after{content:'→';position:absolute;right:8px;top:10px;font-weight:650}
+.recipe-route p{margin-top:4px;font-size:.9rem}
+.mechanics-details{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,64px)}
+@media(max-width:650px){.mechanics-demo,.recipe-route,.mechanics-details{grid-template-columns:1fr}.mechanics-connector{justify-self:start;transform:rotate(90deg)}.recipe-route li:not(:last-child)::after{content:'↓'}}
+
+
+.telegram-crops{display:grid;gap:12px;padding:12px;background:#17191d}
+.telegram-crops a{display:block}
+.telegram-crops .telegram-source{width:46%;justify-self:start}
+
+.mechanics-layout{--mechanics-gap:clamp(12px,2.6vw,32px)}
+.mechanics-demo,.mechanics-details{grid-template-columns:minmax(0,1fr) clamp(20px,3vw,38px) minmax(0,1fr);column-gap:var(--mechanics-gap)}
+.mechanics-demo>section{min-width:0}
+.mechanics-demo .bot-capture,.mechanics-demo .screenshot{width:100%;aspect-ratio:1360 / 940;box-sizing:border-box;overflow:hidden}
+.mechanics-demo .screenshot a,.mechanics-demo .screenshot img{height:100%}
+.mechanics-demo .screenshot img{object-fit:contain;object-position:left top}
+.mechanics-demo .bot-capture{display:flex;flex-direction:column}
+.telegram-crops{flex:1;min-height:0;grid-template-rows:minmax(0,1fr) auto;align-content:start}
+.telegram-crops .telegram-source{width:auto;min-width:0;min-height:0;max-width:100%}
+.telegram-crops .telegram-source img{width:auto;max-width:100%;height:100%;object-fit:contain;object-position:left top}
+.telegram-crops a:last-child img{max-height:105px;object-fit:contain;object-position:left}
+.mechanics-demo .recipe-route{grid-template-columns:1fr;margin:18px 0 0;row-gap:24px}
+.mechanics-demo .recipe-route li{padding:10px 12px}
+.mechanics-demo .recipe-route li:not(:last-child)::after{content:'↓';top:auto;bottom:-24px;left:50%;right:auto;transform:translateX(-50%);line-height:24px}
+.mechanics-demo .recipe-route p{margin-top:2px}
+.mechanics-details{margin-top:clamp(34px,5vw,64px)}
+.mechanics-details .mechanics-steps{gap:20px;margin-top:22px}
+@media(min-width:651px){
+ .mechanics-details{grid-template-rows:repeat(10,auto);row-gap:0}
+ .mechanics-details>section{display:grid;grid-template-rows:subgrid;grid-row:1 / span 10}
+ .mechanics-details .mechanics-steps{grid-template-rows:subgrid;grid-row:3 / span 8;row-gap:0}
+ .mechanics-details .mechanics-steps li{display:grid;grid-template-rows:subgrid;grid-row:span 2}
+ .mechanics-details .mechanics-steps li:not(:last-child){padding-bottom:20px}
+}
+@media(min-width:651px){
+ .mechanics-demo{grid-template-rows:repeat(5,auto);row-gap:0}
+ .mechanics-demo>section{display:grid;grid-template-rows:subgrid;grid-row:1 / span 5}
+ .mechanics-demo .recipe-route{grid-template-rows:subgrid;grid-row:3 / span 3}
+ .mechanics-demo #chat{grid-column:1}
+ .mechanics-demo #book{grid-column:3}
+ .mechanics-connector{grid-column:2;grid-row:2;align-self:center}
+ .mechanics-details>section:last-child{grid-column:3}
+}
+@media(max-width:650px){
+ .mechanics-demo,.mechanics-details{grid-template-columns:1fr;row-gap:20px}
+}
+
+.mechanics-summary{max-width:45ch;margin-top:8px}
+
+.feature-story{padding:clamp(24px,5vw,62px)}
+.feature-story h1{max-width:20ch;font-size:var(--chapter-title-size)}
+.feature-intro{max-width:58ch;margin:12px 0 28px}
+.feature-panels{display:grid;row-gap:clamp(24px,4vw,46px)}
+.feature-panels figure{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:start}
+.feature-panels h2{font-size:var(--chapter-subtitle-size);margin-bottom:10px}
+.feature-panels .screenshot{display:block}
+.feature-panels figcaption{color:inherit;max-width:49ch;margin:0;font-size:1rem}
+.feature-credit{font-size:.82rem;margin-top:20px}
+@media(max-width:650px){.feature-panels figure{grid-template-columns:1fr;gap:14px}.feature-panels figure>.screenshot{max-width:270px}}
+
+
+.feature-panels .screenshot{aspect-ratio:1160 / 1632;display:block}
+.feature-panels .screenshot img{width:100%;height:100%;object-fit:contain}
+.feature-panels .feature-detail img{object-fit:cover;object-position:center}
+
+.feature-audio{margin-top:16px}
+.feature-audio audio{display:block;width:min(100%,320px);margin-top:8px}
+.feature-audio .feature-transcript{font-size:.875rem;margin-top:6px}
+
+.reel-video{position:relative}
+.reel-sound{position:absolute;top:7%;left:50%;transform:translateX(-50%);display:grid;place-items:center;width:clamp(25px,3vw,34px);aspect-ratio:1;border-radius:50%;background:#272322a6;color:#fff;pointer-events:none}
+.reel-sound svg{width:63%;height:63%;display:block}
+.reel-sound-playing,.reel-video[aria-pressed="true"] .reel-sound-muted{display:none}
+.reel-video[aria-pressed="true"] .reel-sound-playing{display:inline}
+
+.chapter-tabs{gap:0}
+.chapter-tabs a{
+ --tab-edge:clamp(16px,2.1vw,30px);
+ padding:12px calc(var(--tab-edge) + 7px);
+ border-radius:12px 12px 0 0;
+ text-transform:uppercase;
+ clip-path:shape(
+  from 0 100%,
+  curve to var(--tab-edge) 0% with calc(var(--tab-edge) * .85) 100% / calc(var(--tab-edge) * .25) 0%,
+  line to calc(100% - var(--tab-edge)) 0%,
+  curve to 100% 100% with calc(100% - var(--tab-edge) * .25) 0% / calc(100% - var(--tab-edge) * .85) 100%,
+  close
+ );
+}
+.chapter-tabs a[aria-current="page"]{box-shadow:none}
+.chapter-tabs a:focus-visible{outline:none;box-shadow:inset 0 0 0 2px #14141480}
+.case-sticker{width:clamp(78px,11vw,148px);height:auto;object-fit:contain;justify-self:end}
+.origin>.case-sticker{margin:16px 0 0 auto;transform:rotate(7deg)}
+.concept>.case-sticker{transform:rotate(-8deg)}
+.feature-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start}
+.feature-heading>.case-sticker{transform:rotate(8deg)}
+@media(max-width:650px){
+ .chapter-tabs a{padding:10px calc(var(--tab-edge) + 5px)}
+}
+
+.result h1{max-width:16ch;font-size:var(--chapter-title-size)}
+
+.chapter-tabs{flex-wrap:nowrap;overscroll-behavior-x:contain}
+.mechanics-connector svg{display:block;width:100%;height:auto}
+@media(max-width:650px){.mechanics-connector{width:38px;justify-self:center}}
+
+.chapter-content{position:relative;margin-top:-2px}
+/* The sheet overlaps the tab ends by 2px, leaving only the inactive border visible. */
+.chapter-tabs a:not([aria-current="page"]){background-image:linear-gradient(to top,#171514 3px,transparent 3px)}
+.result-stickers{grid-column:1 / -1;position:relative;width:100%;height:clamp(195px,28vw,330px);pointer-events:none}
+.result-stickers img{position:absolute;left:var(--x);top:var(--y);width:var(--size);max-width:175px;height:auto;transform:translate(-50%,-50%) rotate(var(--angle))}
+@media(max-width:650px){
+ .result-stickers{height:clamp(205px,68vw,300px)}
+ .result-stickers img{left:clamp(12%,var(--x),88%);width:calc(var(--size) * 1.28)}
+}
+
+html{scroll-behavior:smooth;}body{overflow-x:hidden;}
+</style></head><body><div id="case-content"></div><template data-case-page="index.html">
+<main class="shell">
+<nav aria-label="Разделы кейса" class="chapter-tabs">
+<a aria-current="page" href="index.html">Проблема</a> <a href="idea.html">Идея</a> <a href="solution.html">Решение</a> <a href="book.html">Механика</a> <a href="cooking.html">Фича</a> <a href="result.html">Итог</a>
+</nav>
+<div class="chapter-content">
+<section aria-labelledby="title" class="origin" id="idea">
+<div class="origin-story">
+<div><div class="kicker">С чего всё началось</div><h1 id="title">От скриншота в галерее до ужина на столе</h1></div>
+<div class="story-copy">
+<p>Я сохраняю рецепт с мыслью «как-нибудь приготовлю». Через пару недель помню, как выглядело блюдо, но уже не помню, где его видела. Допустим, скриншот нашёлся. Теперь нужно пересчитать порции, а потом снова и снова открывать рецепт, пока руки заняты готовкой.</p>
+</div>
+</div>
+<img alt="" class="case-sticker" src="embedded/be8b1cc602ab958e0051.png"/>
+</section>
+</div>
+<div class="chapter-actions"><a class="chapter-next" href="idea.html">Дальше</a></div>
+</main>
+</template><template data-case-page="idea.html">
+<main class="shell">
+<nav aria-label="Разделы кейса" class="chapter-tabs">
+<a href="index.html">Проблема</a> <a aria-current="page" href="idea.html">Идея</a> <a href="solution.html">Решение</a> <a href="book.html">Механика</a> <a href="cooking.html">Фича</a> <a href="result.html">Итог</a>
+</nav>
+<div class="chapter-content">
+<section aria-labelledby="concept-title" class="origin concept">
+<div class="origin-story">
+<div><h1 id="concept-title">Помочь дойти от сохранённого рецепта до ужина</h1></div>
+<div class="story-copy">
+<p>Я хотела, чтобы у сохранённого рецепта был понятный путь до кухни. Его можно быстро отправить, один раз привести в порядок и вернуться к нему, когда захочется приготовить.</p>
+<p>Идея Рецептницы — связать подготовку и готовку в один сценарий. До готовки нужно найти рецепт и подстроить его под свои порции. Когда руки заняты, можно идти по шагам голосом и следить за временем с помощью Рецептницы.</p>
+</div>
+</div>
+<img alt="" class="case-sticker" src="embedded/97ae4f452326daa9c015.png"/>
+</section>
+</div>
+<div class="chapter-actions"><a class="chapter-next" href="solution.html">Дальше</a></div>
+</main>
+</template><template data-case-page="solution.html">
+<main class="shell">
+<nav aria-label="Разделы кейса" class="chapter-tabs">
+<a href="index.html">Проблема</a> <a href="idea.html">Идея</a> <a aria-current="page" href="solution.html">Решение</a> <a href="book.html">Механика</a> <a href="cooking.html">Фича</a> <a href="result.html">Итог</a>
+</nav>
+<div class="chapter-content">
+<section aria-label="Решение" class="section chapter-page" id="video">
+<div class="reel">
+<div class="reel-stage">
+<button aria-label="Увеличить кружок и воспроизвести со звуком" aria-pressed="false" class="reel-video" type="button">
+<video height="640" id="welcome" loop="" muted="" playsinline="" poster="embedded/2b01d07d026cfe24aabd.jpg" preload="metadata" width="640">
+<source src="embedded/f52671e3a29778daefe7.mp4" type="video/mp4"/>
+</video>
+<span aria-hidden="true" class="reel-sound">
+<svg fill="none" focusable="false" viewbox="0 0 24 24">
+<path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"></path>
+<path class="reel-sound-muted" d="m16 9 5 6m0-6-5 6" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path>
+<path class="reel-sound-playing" d="M16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path>
+</svg>
+</span>
+</button>
+</div>
+<figure class="solution-book">
+<a href="embedded/852597651da5c13497f8.png" rel="noopener" target="_blank">
+<img alt="Оранжевая обложка и разворот Книги рецептиков с карточками блюд и цветными закладками" height="1024" src="embedded/852597651da5c13497f8.png" width="2384"/>
+</a>
+</figure>
+<div class="idea-role"><h2>Рецептница</h2><p>Рецептница — твоя кухонная помощница. Помогает не копить скрины в галерее, сама переносит рецепты в книгу и страхует во время готовки (например, по шагам вслух зачитывает рецепт или вовремя ставит таймер, чтобы ничего не сгорело).</p></div>
+<div class="idea-role"><h2>Книга рецептиков</h2><p>Это твоя личная кулинарная база. Там хранятся твои рецепты с фото, систематизированные по категориям, любимые лежат в избранном, а количество ингредиентов и размеры форм на разное количество порций пересчитываются сами. Открыв книгу, можно включить голосовую помощь с озвучиванием шагов рецепта или установкой таймера.</p></div>
+</div>
+</section>
+</div>
+<div class="chapter-actions"><a class="chapter-next" href="book.html">Дальше</a></div>
+</main>
+
+</template><template data-case-page="book.html">
+<main class="shell">
+<nav aria-label="Разделы кейса" class="chapter-tabs">
+<a href="index.html">Проблема</a> <a href="idea.html">Идея</a> <a href="solution.html">Решение</a> <a aria-current="page" href="book.html">Механика</a> <a href="cooking.html">Фича</a> <a href="result.html">Итог</a>
+</nav>
+<div class="chapter-content">
+<div class="mechanics-layout">
+<header class="mechanics-intro">
+<h1>Из чата в книгу</h1>
+<p>Рецепт можно добавить двумя способами: отправить его Рецептнице в Telegram или создать прямо в книге через «+».</p>
+</header>
+<div class="mechanics-demo">
+<section aria-labelledby="chat-title" id="chat">
+<h2 id="chat-title">Бот в Telegram</h2>
+<figure>
+<div class="bot-capture">
+<div class="bot-capture-title"><img alt="" height="34" src="embedded/2b01d07d026cfe24aabd.jpg" width="34"/><b>Рецептница</b></div>
+<div class="telegram-crops">
+<a class="telegram-source" href="embedded/0563ba55273497386626.png" rel="noopener" target="_blank"><img alt="Скриншот рецепта блинов, отправленный Рецептнице в Telegram" height="531" src="embedded/0563ba55273497386626.png" width="435"/></a>
+<a href="embedded/f417b551705596e75c71.png" rel="noopener" target="_blank"><img alt="Ответ Рецептницы в Telegram: «Черновик готов» и кнопка «Создать рецепт»" height="244" src="embedded/f417b551705596e75c71.png" width="942"/></a>
+</div>
+</div>
+<figcaption>Диалог в Telegram: отправленный скриншот и готовый черновик.</figcaption>
+</figure>
+<ol aria-label="Путь рецепта из чата в книгу" class="recipe-route">
+<li><b>Отправить</b><p>Скриншот, текст или голосовое идут в один чат.</p></li>
+<li><b>Проверить черновик</b><p>Бот откроет книгу, чтобы сверить граммовки и при необходимости поправить шаги.</p></li>
+<li><b>Сохранить</b><p>Рецепт появляется в книге и выбранных категориях.</p></li>
+</ol>
+</section>
+<div class="mechanics-connector">
+<svg aria-label="Бот и книга связаны между собой" fill="none" role="img" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" viewbox="0 0 52 52">
+<path d="M6 22a21 21 0 0 1 40 0m-9-3 9 3 2-9"></path>
+<path d="M46 30a21 21 0 0 1-40 0m9 3-9-3-2 9"></path>
+</svg>
+</div>
+<section aria-labelledby="book-title" id="book">
+<h2 id="book-title">Книга рецептиков</h2>
+<figure>
+<div class="screenshot"><a href="embedded/a86a9a73266d53bd84b7.jpg" rel="noopener" target="_blank"><img alt="В книге на первой карточке виден сохранённый рецепт панкейков" height="940" src="embedded/a86a9a73266d53bd84b7.jpg" width="1360"/></a></div>
+<figcaption>Сохранённые рецепты появляются в коллекции. Здесь показан пример экрана книги.</figcaption>
+</figure>
+<ol aria-label="Добавление рецепта из книги" class="recipe-route">
+<li><b>Нажать «+»</b><p>Кнопка открывает форму создания рецепта прямо в книге.</p></li>
+<li><b>Добавить рецепт</b><p>Прикрепить скриншот, записать голосовое или заполнить форму вручную.</p></li>
+<li><b>Сохранить</b><p>Рецепт появляется в книге и выбранных категориях.</p></li>
+</ol>
+</section>
+</div>
+<div class="mechanics-details">
+<section aria-labelledby="bot-tools">
+<h2 id="bot-tools">Что умеет бот</h2>
+<p class="mechanics-summary">Чат удобен, когда нужно быстро отправить рецепт, найти блюдо по названию или получить новые граммовки одним сообщением.</p>
+<ul class="mechanics-steps">
+<li><h3>Внести рецепт</h3><p>Бот собирает черновик из скриншота, текста или голосового сообщения.</p></li>
+<li><h3>Найти блюдо по названию</h3><p>Рецептница ищет в личной книге и показывает подходящий рецепт прямо в чате.</p></li>
+<li><h3>Пересчитать порции</h3><p>Можно написать «Панкейки на 4 порции». Если рецепта в книге ещё нет, подойдёт скриншот или текст с исходным и нужным числом порций.</p></li>
+<li><h3>Напомнить о скриншотах</h3><p>Пользователь выбирает дни и время напоминаний, а часовой пояс определяется по устройству.</p></li>
+</ul>
+</section>
+<section aria-labelledby="book-tools">
+<h2 id="book-tools">Что умеет книга</h2>
+<p class="mechanics-summary">Книга удобна, когда хочется полистать рецепты с фотографиями, выбрать блюдо и подготовиться к готовке.</p>
+<ul class="mechanics-steps">
+<li><h3>Внести рецепт</h3><p>Кнопка «+» открывает форму. Можно прикрепить скриншот, записать голосовое или заполнить рецепт вручную.</p></li>
+<li><h3>Найти блюдо по названию</h3><p>Поиск открывает нужную карточку, а если блюда на примете ещё нет, можно просмотреть фотографии или подобрать рецепт по категории, времени и сложности.</p></li>
+<li><h3>Выбрать число порций</h3><p>В карточке сохранённого рецепта число порций меняется кнопками «−» и «+». Количество ингредиентов сразу обновляется на экране. Для выпечки можно указать диаметр формы.</p></li>
+<li><h3>Начать готовить</h3><p>Кнопка «Готовить с помощником» открывает «Готовим вместе». На экране видны действие и ингредиенты для текущего шага.</p></li>
+</ul>
+</section>
+</div>
+</div>
+</div>
+<div class="chapter-actions"><a class="chapter-next" href="cooking.html">Дальше</a></div>
+</main>
+</template><template data-case-page="cooking.html">
+<main class="shell">
+<nav aria-label="Разделы кейса" class="chapter-tabs">
+<a href="index.html">Проблема</a> <a href="idea.html">Идея</a> <a href="solution.html">Решение</a> <a href="book.html">Механика</a> <a aria-current="page" href="cooking.html">Фича</a> <a href="result.html">Итог</a>
+</nav>
+<div class="chapter-content">
+<section aria-labelledby="cook-title" class="chapter-page feature-story" id="cook">
+<div class="feature-heading">
+<div>
+<h1 id="cook-title">Готовка без касаний</h1>
+<p class="feature-intro">Рецептница зачитывает рецепт по шагам. Когда руки заняты, можно сказать «Дальше» или «Поставь таймер» и продолжать готовить.</p>
+</div>
+<img alt="" class="case-sticker" src="embedded/0ee2e8998fe8b18738ab.png"/>
+</div>
+<div class="feature-panels">
+<figure>
+<a class="screenshot" href="embedded/a5e67d8efc7564d2610d.png" rel="noopener" target="_blank"><img alt="Карточка форели с фото и выбором порций" height="1632" loading="lazy" src="embedded/a5e67d8efc7564d2610d.png" width="1160"/></a>
+<figcaption>
+<h2>Пересчёт ингредиентов под нужные порции</h2>
+<p>Меняем число порций кнопками «−» и «+». Книга сразу пересчитывает ингредиенты и передаёт эти количества в режим «Готовим вместе».</p>
+</figcaption>
+</figure>
+<figure>
+<a class="screenshot feature-detail" href="embedded/63879f1792e0424d11b7.png" rel="noopener" target="_blank"><img alt="Шаг приготовления форели с граммовкой филе и кнопками голосовых команд" height="1706" loading="lazy" src="embedded/63879f1792e0424d11b7.png" width="2394"/></a>
+<figcaption>
+<h2>Голосовые подсказки на каждом шаге</h2>
+<p><b>Руки свободны.</b> После запуска Рецептница зачитывает рецепт по шагам. Можно сказать «Дальше», «Назад» или «Повтори».</p>
+<p><b>Граммовки перед глазами.</b> На экране видны действие и ингредиенты для него, уже пересчитанные на выбранные порции.</p>
+<div class="feature-audio">
+<p id="step-audio-label"><b>Послушать шаг рецепта</b></p>
+<audio aria-labelledby="step-audio-label" controls="" preload="metadata"><source src="embedded/f1efcaf33ebcd84e8db9.wav" type="audio/wav"/></audio>
+<p class="feature-transcript">«Выложи филе кожей вниз, посоли и поперчи».</p>
+</div>
+</figcaption>
+</figure>
+<figure>
+<a class="screenshot feature-detail" href="embedded/d242bf6f8e872066625d.png" rel="noopener" target="_blank"><img alt="На шаге со спаржей идут таймеры для форели и бланширования спаржи" height="1712" loading="lazy" src="embedded/d242bf6f8e872066625d.png" width="2374"/></a>
+<figcaption>
+<h2>Управление таймерами голосом</h2>
+<p><b>Можно не трогать экран.</b> Скажи «Поставь таймер». Голосом его можно поставить на паузу, продолжить или выключить.</p>
+<p><b>Несколько задач идут параллельно.</b> На экране отдельные отсчёты для форели и спаржи. По сигналу Рецептница говорит, что пора проверить.</p>
+<p><b>Понятно, когда можно продолжать.</b> Если следующий шаг зависит от таймера, помощница попросит подождать. Если можно заняться другой частью блюда, предложит перейти к ней.</p>
+</figcaption>
+</figure>
+</div>
+</section>
+</div>
+<div class="chapter-actions"><a class="chapter-next" href="result.html">Дальше</a></div>
+</main>
+</template><template data-case-page="result.html">
+<main class="shell">
+<nav aria-label="Разделы кейса" class="chapter-tabs">
+<a href="index.html">Проблема</a> <a href="idea.html">Идея</a> <a href="solution.html">Решение</a> <a href="book.html">Механика</a> <a href="cooking.html">Фича</a> <a aria-current="page" href="result.html">Итог</a>
+</nav>
+<div class="chapter-content">
+<section aria-labelledby="result-title" class="section chapter-page result">
+<div><h1 id="result-title">От скриншота до готового блюда</h1></div>
+<div class="story-copy">
+<p>Получился рабочий прототип в Telegram. Бот собирает из скриншота черновик, а в книге можно проверить рецепт, сохранить его и выбрать порции. Когда пора готовить, книга показывает текущий шаг и нужные количества, а Рецептница озвучивает действия и ведёт таймеры.</p>
+</div>
+<div aria-hidden="true" class="result-stickers">
+<img alt="" src="embedded/be8b1cc602ab958e0051.png" style="--x:11%;--y:30%;--angle:-21deg;--size:17%"/>
+<img alt="" src="embedded/bd63b9602693c7ba3120.png" style="--x:20%;--y:42%;--angle:19deg;--size:14%"/>
+<img alt="" src="embedded/c291497c8f9241c01fc0.png" style="--x:35%;--y:77%;--angle:-15deg;--size:16%"/>
+<img alt="" src="embedded/97ae4f452326daa9c015.png" style="--x:46%;--y:49%;--angle:12deg;--size:11%"/>
+<img alt="" src="embedded/6568d48bffe8e5ff8664.png" style="--x:62%;--y:70%;--angle:-9deg;--size:16%"/>
+<img alt="" src="embedded/d32bb33409071ace3fac.png" style="--x:79%;--y:24%;--angle:16deg;--size:16%"/>
+<img alt="" src="embedded/9ca188fd1a0023c76931.png" style="--x:22%;--y:78%;--angle:-23deg;--size:12%"/>
+<img alt="" src="embedded/524a10be10dc4066d511.png" style="--x:91%;--y:48%;--angle:13deg;--size:13%"/>
+<img alt="" src="embedded/80dc3363877749d35c23.png" style="--x:77%;--y:78%;--angle:-17deg;--size:16%"/>
+<img alt="" src="embedded/0ee2e8998fe8b18738ab.png" style="--x:57%;--y:23%;--angle:9deg;--size:13%"/>
+</div>
+</section>
+</div>
+<div class="chapter-actions">
+<a class="chapter-next" href="https://t.me/receptnica_bot" rel="noopener" target="_blank">Потестить</a>
+<a class="chapter-next" href="index.html">К началу</a>
+</div>
+</main>
+</template><script>
+(function(){
+ const pages=new Map(Array.from(document.querySelectorAll('template[data-case-page]'), t=>[t.dataset.casePage,t]));
+ const root=document.getElementById('case-content');
+ const pageTitles={'index.html':'Проблема','idea.html':'Идея','solution.html':'Решение','book.html':'Механика','cooking.html':'Фича','result.html':'Итог'};
+ let currentPage='';
+ function render(name,anchor='',push=true){
+   if(name==='portions.html'){name='book.html';anchor='chat';}
+   if(!pages.has(name))return;
+   const oldVideo=document.querySelector('#welcome');
+   if(oldVideo){try{oldVideo.pause();}catch(e){}}
+   currentPage=name;
+   root.replaceChildren(pages.get(name).content.cloneNode(true));
+   document.title='Рецептница — '+pageTitles[name];
+   document.querySelectorAll('.chapter-tabs [aria-current="page"]').forEach(el=>{el.removeAttribute('aria-current')});
+   document.querySelectorAll('.chapter-tabs a[href="'+name+'"]').forEach(el=>el.setAttribute('aria-current','page'));
+   const tabs=root.querySelector('.chapter-tabs');
+   const tab=tabs?.querySelector('[aria-current="page"]');
+   if(tabs&&tab){requestAnimationFrame(()=>{const a=tabs.getBoundingClientRect(),b=tab.getBoundingClientRect();tabs.scrollLeft+=(b.left+b.right-a.left-a.right)/2;});}
+   if(name==='solution.html'){
+     const video=root.querySelector('#welcome');
+     const circle=root.querySelector('.reel-video');
+     if(video && circle){
+       if(!matchMedia('(prefers-reduced-motion: reduce)').matches)video.play().catch(()=>{});
+       circle.addEventListener('click',()=>{
+         const expanded=circle.getAttribute('aria-pressed')==='true';
+         circle.setAttribute('aria-pressed',String(!expanded));
+         circle.setAttribute('aria-label',expanded?'Увеличить кружок и воспроизвести со звуком':'Свернуть кружок и выключить звук');
+         video.muted=expanded;
+         if(!expanded){video.currentTime=0;video.play().catch(()=>{});}
+         else if(matchMedia('(prefers-reduced-motion: reduce)').matches)video.pause();
+       });
+     }
+   }
+   if(push)history.replaceState(null,'','#'+name+(anchor?'~'+anchor:''));
+   if(anchor){
+     requestAnimationFrame(()=>requestAnimationFrame(()=>document.getElementById(anchor)?.scrollIntoView({block:'start'})));
+   }else window.scrollTo({top:0,left:0,behavior:'instant'});
+ }
+ document.addEventListener('click',event=>{
+  const a=event.target.closest('a[href]');
+  if(!a)return;
+  const href=a.getAttribute('href')||'';
+  const match=href.match(/^([a-z-]+\.html)(?:#([\w-]+))?$/i);
+  if(match && (pages.has(match[1]) || match[1]==='portions.html')){
+    event.preventDefault();render(match[1],match[2]||'',true);
+  }
+ });
+ window.addEventListener('hashchange',()=>{
+   const m=location.hash.match(/^#([a-z-]+\.html)(?:~([\w-]+))?$/i);
+   if(m)render(m[1],m[2]||'',false);
+ });
+ const initial=location.hash.match(/^#([a-z-]+\.html)(?:~([\w-]+))?$/i);
+ render(initial?.[1]||'index.html',initial?.[2]||'',false);
+ window.resetReceptnicaCase=function(){render('index.html','',true);};
+})();
+</script></body></html>
